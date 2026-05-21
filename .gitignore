@@ -1,0 +1,37 @@
+# Compiled binaries
+bin/
+build/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# SQLite Database Caches
+*.db
+*.db-journal
+*.db-wal
+
+# Python Virtual Environments & Dependencies
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Local Configurations & Secrets
+.env
+.env.*
+config.toml
+
+# macOS System Files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Caches
+.cache/
+.printing-press-cache/

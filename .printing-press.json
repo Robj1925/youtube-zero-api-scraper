@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-21T22:50:35.686553Z",
+  "printing_press_version": "4.2.0",
+  "api_name": "youtube-scraper",
+  "display_name": "Youtube Zero Scraper",
+  "cli_name": "youtube-scraper-pp-cli",
+  "owner": "robj1925",
+  "printer_name": "robj1925",
+  "spec_path": "/Users/robby/Documents/Projects/youtube-scraper/scraper_spec.yaml",
+  "spec_format": "openapi3",
+  "spec_checksum": "sha256:76f5c06d4d37814248b5b75241da60e9fe91e957e877c923d57733d889b030d6",
+  "mcp_binary": "youtube-scraper-pp-mcp",
+  "mcp_tool_count": 3,
+  "mcp_public_tool_count": 3,
+  "mcp_ready": "full",
+  "api_version": "1.0.0",
+  "auth_type": "none"
+}

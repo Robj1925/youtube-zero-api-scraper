@@ -1,0 +1,173 @@
+openapi: 3.0.0
+info:
+  title: YouTube Zero-API Scraper Service
+  description: Microservice to scrape public YouTube channel and video data on-demand without API keys.
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:8080
+    description: Local development server
+paths:
+  /channel/{handle}:
+    get:
+      summary: Scrape public channel metadata
+      description: Fetches channel handle, display name, subscriber count, total video count, avatar, and banner.
+      operationId: get_channel
+      parameters:
+        - name: handle
+          in: path
+          description: YouTube channel handle (e.g. @Google)
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful channel metadata extraction
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChannelMetadata'
+        '429':
+          description: YouTube rate limited the request
+        '500':
+          description: Parsing error or invalid handle
+
+  /channel/{handle}/videos:
+    get:
+      summary: Scrape channel long-form videos
+      description: Fetches the list of latest long-form videos with views, publication time, duration, and thumbnail.
+      operationId: get_channel_videos
+      parameters:
+        - name: handle
+          in: path
+          description: YouTube channel handle (e.g. @Google)
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful video list extraction
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/VideoItem'
+        '429':
+          description: YouTube rate limited the request
+        '500':
+          description: Parsing error or invalid handle
+
+  /video/{video_id}:
+    get:
+      summary: Scrape individual video performance
+      description: Fetches real-time views, likes, tags, and description for a specific video watch page.
+      operationId: get_video_data
+      parameters:
+        - name: video_id
+          in: path
+          description: 11-character YouTube video ID
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful video data extraction
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatchVideoData'
+        '429':
+          description: YouTube rate limited the request
+        '500':
+          description: Parsing error or invalid video ID
+
+components:
+  schemas:
+    ChannelMetadata:
+      type: object
+      required:
+        - handle
+        - display_name
+        - subscriber_count
+        - video_count
+        - avatar_url
+        - banner_url
+      properties:
+        handle:
+          type: string
+          example: "@Google"
+        display_name:
+          type: string
+          example: "Google"
+        subscriber_count:
+          type: string
+          example: "11.2M subscribers"
+        video_count:
+          type: string
+          example: "3.2K videos"
+        avatar_url:
+          type: string
+          example: "https://lh3.googleusercontent.com/..."
+        banner_url:
+          type: string
+          example: "https://lh3.googleusercontent.com/..."
+          
+    VideoItem:
+      type: object
+      required:
+        - id
+        - title
+        - view_count
+        - published_time
+        - length
+        - thumbnail_url
+      properties:
+        id:
+          type: string
+          example: "dQw4w9WgXcQ"
+        title:
+          type: string
+          example: "Rick Astley - Never Gonna Give You Up"
+        view_count:
+          type: string
+          example: "1.4B views"
+        published_time:
+          type: string
+          example: "14 years ago"
+        length:
+          type: string
+          example: "3:33"
+        thumbnail_url:
+          type: string
+          example: "https://i.ytimg.com/vi/..."
+
+    WatchVideoData:
+      type: object
+      required:
+        - id
+        - title
+        - views
+        - likes
+        - description
+        - tags
+      properties:
+        id:
+          type: string
+          example: "dQw4w9WgXcQ"
+        title:
+          type: string
+          example: "Rick Astley - Never Gonna Give You Up"
+        views:
+          type: string
+          example: "1,412,501,114 views"
+        likes:
+          type: string
+          example: "17M likes"
+        description:
+          type: string
+          example: "The official video for 'Never Gonna Give You Up' by Rick Astley."
+        tags:
+          type: array
+          items:
+            type: string
+          example: ["#RickAstley", "#NeverGonnaGiveYouUp", "#RetroPop"]
