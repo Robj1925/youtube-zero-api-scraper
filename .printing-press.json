@@ -7,7 +7,7 @@
   "cli_name": "youtube-scraper-pp-cli",
   "owner": "robj1925",
   "printer_name": "robj1925",
-  "spec_path": "/Users/robby/Documents/Projects/youtube-scraper/scraper_spec.yaml",
+  "spec_path": "scraper_spec.yaml",
   "spec_format": "openapi3",
   "spec_checksum": "sha256:76f5c06d4d37814248b5b75241da60e9fe91e957e877c923d57733d889b030d6",
   "mcp_binary": "youtube-scraper-pp-mcp",
